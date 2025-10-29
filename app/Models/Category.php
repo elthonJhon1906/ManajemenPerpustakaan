@@ -14,8 +14,8 @@ class Category extends Model
         'name'
     ];
 
-    public function book_categories(){
-        return $this->hasMany(BookCategory::class, 'category_id');
+    public function books(){
+        return $this->belongsToMany(Book::class, 'book_categories');
     }
 
 }

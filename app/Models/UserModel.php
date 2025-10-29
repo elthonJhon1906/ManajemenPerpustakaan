@@ -21,7 +21,6 @@ class UserModel extends Authenticatable
         'name',
         'phone_number',
         'citizen_id',
-        'role'
     ];
 
     protected $hidden = [

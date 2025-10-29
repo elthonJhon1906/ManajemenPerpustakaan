@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use PDO;
 
 class Book extends Model
 {
@@ -24,7 +23,7 @@ class Book extends Model
         return $this->hasMany(BookCopy::class, 'book_id');
     }
 
-    public function book_categories(){
-        return $this->hasMany(BookCategory::class, 'book_id');
+    public function categories(){
+        return $this->belongsToMany(Category::class, 'book_categories');
     }
 }
